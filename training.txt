@@ -1,6 +1,2 @@
-<<<<<<< HEAD
 this is aws training file
 
-=======
-git merge conflict
->>>>>>> learning-shell/bash

@@ -3,39 +3,26 @@ set -euo pipefail
 
 check_awscli() {
     if ! command -v aws &> /dev/null; then
-        echo "AWS CLI is not installed. Please install it first." >&2
+        echo "AWS CLI is not installed." >&2
         return 1
     fi
 }
 
 install_awscli() {
     echo "Installing AWS CLI v2 on Linux..."
-
-    # Download and install AWS CLI v2
-    curl -s "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
-    sudo apt-get install -y unzip &> /dev/null
+    sudo apt-get update -qq && sudo apt-get install -y -qq curl unzip
+    curl -fsSL "https://amazonaws.com" -o "awscliv2.zip"
     unzip -q awscliv2.zip
-    sudo ./aws/install
-
-    # Verify installation
-    aws --version
-
-    # Clean up
+    sudo ./aws/install --update
     rm -rf awscliv2.zip ./aws
+    aws --version
 }
 
 wait_for_instance() {
     local instance_id="$1"
-    echo "Waiting for instance $instance_id to be in running state..."
-
-    while true; do
-        state=$(aws ec2 describe-instances --instance-ids "$instance_id" --query 'Reservations[0].Instances[0].State.Name' --output text)
-        if [[ "$state" == "running" ]]; then
-            echo "Instance $instance_id is now running."
-            break
-        fi
-        sleep 10
-    done
+    echo "Waiting for instance $instance_id to enter 'running' state..."
+    aws ec2 wait instance-running --instance-ids "$instance_id"
+    echo "Instance $instance_id is now running."
 }
 
 create_ec2_instance() {
@@ -46,46 +33,56 @@ create_ec2_instance() {
     local security_group_ids="$5"
     local instance_name="$6"
 
-    # Run AWS CLI command to create EC2 instance
+    # Convert space-separated security group IDs into an array so AWS CLI parses multiple SGs properly
+    read -ra sg_array <<< "$security_group_ids"
+
     instance_id=$(aws ec2 run-instances \
         --image-id "$ami_id" \
         --instance-type "$instance_type" \
         --key-name "$key_name" \
         --subnet-id "$subnet_id" \
-        --security-group-ids "$security_group_ids" \
-        --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=$instance_name}]" \
+        --security-group-ids "${sg_array[@]}" \
+        --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=\"$instance_name\"}]" \
         --query 'Instances[0].InstanceId' \
         --output text
     )
 
-    if [[ -z "$instance_id" ]]; then
+    if [[ -z "$instance_id" || "$instance_id" == "None" ]]; then
         echo "Failed to create EC2 instance." >&2
         exit 1
     fi
 
     echo "Instance $instance_id created successfully."
-
-    # Wait for the instance to be in running state
     wait_for_instance "$instance_id"
 }
 
 main() {
     if ! check_awscli; then
-	 install_awscli || exit 1
-fi
-    echo "Creating EC2 instance..."
+        install_awscli
+    fi
 
-    # Specify the parameters for creating the EC2 instance
+    # Verify AWS credentials exist before attempting API calls
+    if ! aws sts get-caller-identity &> /dev/null; then
+        echo "Error: AWS credentials are not configured. Run 'aws configure' or attach an IAM role." >&2
+        exit 1
+    fi
+
+    # --- UPDATE THESE VALUES BEFORE RUNNING ---
     AMI_ID="ami-0ac7b260cf76d8865"
     INSTANCE_TYPE="t3.micro"
     KEY_NAME="CloudOps"
-    SUBNET_ID="subnet-086f29fa14208800b"
-    SECURITY_GROUP_IDS="sg-09419368541fa6b83"  # Add your security group IDs separated by space
+    SUBNET_ID="subnet-xxxxxxxxxxxxxxxxx"         # Replace with a valid Subnet ID
+    SECURITY_GROUP_IDS="sg-xxxxxxxxxxxxxxxxx"  # Space-separated if multiple: "sg-111 sg-222"
     INSTANCE_NAME="Shell-Script-EC2-Demo"
+    # ------------------------------------------
 
-    # Call the function to create the EC2 instance
+    if [[ "$SUBNET_ID" == "subnet-" || "$SUBNET_ID" == *"xxxx"* || "$SECURITY_GROUP_IDS" == "sg-" || "$SECURITY_GROUP_IDS" == *"xxxx"* ]]; then
+        echo "Error: Please replace placeholder SUBNET_ID and SECURITY_GROUP_IDS with actual AWS IDs." >&2
+        exit 1
+    fi
+
+    echo "Creating EC2 instance..."
     create_ec2_instance "$AMI_ID" "$INSTANCE_TYPE" "$KEY_NAME" "$SUBNET_ID" "$SECURITY_GROUP_IDS" "$INSTANCE_NAME"
-
     echo "EC2 instance creation completed."
 }
 

@@ -1,0 +1,42 @@
+
+Dec 07 08:15:01 kali sshd-session[1101]: Failed password for root from 192.168.1.10 port 4601 ssh2
+Dec 07 08:15:05 kali sshd-session[1102]: Failed password for invalid user oracle from 192.168.1.25 port 4602 ssh2
+Dec 07 08:15:09 kali sshd-session[1103]: Accepted password for love from 192.168.1.30 port 4603 ssh2
+Dec 07 08:15:13 kali sshd-session[1104]: Failed password for admin from 192.168.1.15 port 4604 ssh2
+Dec 07 08:15:17 kali sshd-session[1105]: Failed password for root from 192.168.1.10 port 4605 ssh2
+Dec 07 08:15:21 kali sshd-session[1106]: Failed password for invalid user guest from 192.168.1.40 port 4606 ssh2
+Dec 07 08:15:25 kali sshd-session[1107]: Failed password for test from 192.168.1.20 port 4607 ssh2
+Dec 07 08:15:29 kali sshd-session[1108]: Accepted password for love from ::1 port 4608 ssh2
+Dec 07 08:15:33 kali sshd-session[1109]: Failed password for root from 192.168.1.10 port 4609 ssh2
+Dec 07 08:15:37 kali sshd-session[1110]: Failed password for admin from 192.168.1.15 port 4610 ssh2
+Dec 07 08:15:41 kali sshd-session[1111]: Failed password for invalid user postgres from 192.168.1.25 port 4611 ssh2
+Dec 07 08:15:45 kali sshd-session[1112]: Failed password for backup from 192.168.1.50 port 4612 ssh2
+Dec 07 08:15:49 kali sshd-session[1113]: Failed password for root from 192.168.1.10 port 4613 ssh2
+Dec 07 08:15:53 kali sshd-session[1114]: Accepted password for love from 192.168.1.30 port 4614 ssh2
+Dec 07 08:15:57 kali sshd-session[1115]: Failed password for invalid user developer from 192.168.1.25 port 4615 ssh2
+Dec 07 08:16:01 kali sshd-session[1116]: Failed password for test from 192.168.1.20 port 4616 ssh2
+Dec 07 08:16:05 kali sshd-session[1117]: Failed password for root from 192.168.1.10 port 4617 ssh2
+Dec 07 08:16:09 kali sshd-session[1118]: Failed password for admin from 192.168.1.15 port 4618 ssh2
+Dec 07 08:16:13 kali sshd-session[1119]: Failed password for invalid user backup from 192.168.1.40 port 4619 ssh2
+Dec 07 08:16:17 kali sshd-session[1120]: Failed password for root from 192.168.1.10 port 4620 ssh2
+Dec 07 08:16:21 kali sshd-session[1121]: Accepted password for love from 192.168.1.30 port 4621 ssh2
+Dec 07 08:16:25 kali sshd-session[1122]: Failed password for invalid user support from 192.168.1.25 port 4622 ssh2
+Dec 07 08:16:29 kali sshd-session[1123]: Failed password for test from 192.168.1.20 port 4623 ssh2
+Dec 07 08:16:33 kali sshd-session[1124]: Failed password for admin from 192.168.1.15 port 4624 ssh2
+Dec 07 08:16:37 kali sshd-session[1125]: Failed password for root from 192.168.1.10 port 4625 ssh2
+Dec 07 08:16:41 kali sshd-session[1126]: Failed password for invalid user oracle from 192.168.1.25 port 4626 ssh2
+Dec 07 08:16:45 kali sshd-session[1127]: Failed password for guest from 192.168.1.40 port 4627 ssh2
+Dec 07 08:16:49 kali sshd-session[1128]: Failed password for backup from 192.168.1.50 port 4628 ssh2
+Dec 07 08:16:53 kali sshd-session[1129]: Failed password for root from 192.168.1.10 port 4629 ssh2
+Dec 07 08:16:57 kali sshd-session[1130]: Accepted password for love from ::1 port 4630 ssh2
+Dec 07 08:17:01 kali sshd-session[1131]: Failed password for admin from 192.168.1.15 port 4631 ssh2
+Dec 07 08:17:05 kali sshd-session[1132]: Failed password for invalid user postgres from 192.168.1.25 port 4632 ssh2
+Dec 07 08:17:09 kali sshd-session[1133]: Failed password for test from 192.168.1.20 port 4633 ssh2
+Dec 07 08:17:13 kali sshd-session[1134]: Failed password for root from 192.168.1.10 port 4634 ssh2
+Dec 07 08:17:17 kali sshd-session[1135]: Failed password for invalid user guest from 192.168.1.40 port 4635 ssh2
+Dec 07 08:17:21 kali sshd-session[1136]: Failed password for backup from 192.168.1.50 port 4636 ssh2
+Dec 07 08:17:25 kali sshd-session[1137]: Failed password for admin from 192.168.1.15 port 4637 ssh2
+Dec 07 08:17:29 kali sshd-session[1138]: Accepted password for love from 192.168.1.30 port 4638 ssh2
+Dec 07 08:17:33 kali sshd-session[1139]: Failed password for root from 192.168.1.10 port 4639 ssh2
+Dec 07 08:17:37 kali sshd-session[1140]: Failed password for invalid user developer from 192.168.1.25 port 4640 ssh2
+
